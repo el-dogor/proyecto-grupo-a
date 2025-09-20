@@ -1,0 +1,26 @@
+<table>
+  <thead>
+    <tr>
+      <th>Equipment</th>
+      <th>Type</th>
+      <th>Status</th>
+      <th>Technician</th>
+      <th>Scheduled</th>
+      <th>Performed</th>
+      <th>Cost</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for(item of data; track item.id) {
+    <tr>
+      <td>{{ item.equipmentId }}</td>
+      <td>{{ item.type }}</td>
+      <td>{{ item.status }}</td>
+      <td>{{ item.technician }}</td>
+      <td>{{ item.scheduledAt | date }}</td>
+      <td>{{ item.performedAt ? (item.performedAt | date) : '-' }}</td>
+      <td>{{ item.cost ?? '-' }}</td>
+    </tr>
+    }
+  </tbody>
+</table>
